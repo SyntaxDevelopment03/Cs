@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRYPTO – Best Crypto Investing Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#b5f23d',
+            dark: '#0a0a0a',
+            card: '#111111',
+            card2: '#151515',
+            border: '#1e1e1e',
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #0a0a0a; color: #fff; font-family: 'DM Sans', sans-serif; }
+    h1,h2,h3,h4,h5,h6,.font-heading { font-family: 'Syne', sans-serif; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #b5f23d; border-radius: 3px; }
+
+    .brand-btn {
+      background: #b5f23d;
+      color: #0a0a0a;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-family: 'Syne', sans-serif;
+      transition: opacity 0.2s;
+      display: inline-block;
+    }
+    .brand-btn:hover { opacity: 0.85; }
+
+    .outline-btn {
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 6px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-family: 'Syne', sans-serif;
+      transition: border-color 0.2s;
+      display: inline-block;
+      background: transparent;
+    }
+    .outline-btn:hover { border-color: #b5f23d; color: #b5f23d; }
+
+    /* Stat cards */
+    .stat-card {
+      background: linear-gradient(135deg, #1a2a0a 0%, #0f1a05 100%);
+      border: 1px solid #2a3a10;
+      border-radius: 16px;
+      padding: 20px 28px;
+      min-width: 160px;
+    }
+
+    /* Pricing cards */
+    .pricing-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.3s;
+    }
+    .pricing-card:hover { border-color: #b5f23d; }
+    .pricing-card.featured {
+      border-color: #b5f23d;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card.featured::before {
+      content: 'Popular';
+      position: absolute;
+      top: 14px; right: -28px;
+      background: #b5f23d;
+      color: #0a0a0a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 36px;
+      transform: rotate(45deg);
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* Testimonial card */
+    .test-card {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    /* Feature icon box */
+    .icon-box {
+      background: #151515;
+      border: 1px solid #1e1e1e;
+      border-radius: 12px;
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Glow effect on hero heading */
+    .glow-text { text-shadow: 0 0 60px rgba(181,242,61,0.15); }
+
+    /* Phone mockup */
+    .phone-mock {
+      background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%);
+      border: 1px solid #2a2a2a;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    /* Section divider */
+    .section-divider { border-color: #1e1e1e; }
+
+    /* Logo partners */
+    .partner-logo { color: #555; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; transition: color 0.2s; }
+    .partner-logo:hover { color: #b5f23d; }
+
+    /* Progress bars */
+    .prog-bar { height: 4px; background: #1e1e1e; border-radius: 2px; overflow: hidden; }
+    .prog-bar-fill { height: 100%; background: #b5f23d; border-radius: 2px; }
+
+    /* CTA section */
+    .cta-section {
+      background: linear-gradient(135deg, #161a0e 0%, #0f130a 100%);
+      border: 1px solid #2a3a10;
+      border-radius: 24px;
+    }
+
+    /* Fade in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* Scrolling ticker */
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track { display: flex; animation: ticker 22s linear infinite; width: max-content; }
+    .ticker-wrap { overflow: hidden; }
+
+    /* Chart mock lines */
+    .chart-line { stroke: #b5f23d; fill: none; stroke-width: 2; }
+    .chart-fill { fill: url(#chartGrad); opacity: 0.18; }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4" style="background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #1a1a1a;">
+  <a href="#" class="font-heading font-800 text-xl tracking-widest text-brand">CRYPTO</a>
+  <ul class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+    <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+    <li><a href="#" class="hover:text-white transition-colors">Categories</a></li>
+    <li><a href="#" class="hover:text-white transition-colors">Shop</a></li>
+    <li><a href="#" class="hover:text-white transition-colors">About us</a></li>
+    <li><a href="#" class="hover:text-white transition-colors">Contact us</a></li>
+  </ul>
+  <a href="#" class="brand-btn text-sm">Register now</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden" style="background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(181,242,61,0.06) 0%, transparent 70%), #0a0a0a;">
+  <!-- Background grid -->
+  <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(#b5f23d 1px, transparent 1px), linear-gradient(90deg, #b5f23d 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+  <div class="relative max-w-7xl mx-auto px-8 w-full grid md:grid-cols-2 gap-12 items-center">
+    <!-- Left copy -->
+    <div class="fade-up">
+      <h1 class="font-heading text-5xl md:text-6xl font-800 leading-tight glow-text mb-6">
+        Best crypto investing<br/>platform for <span class="text-brand">your future.</span>
+      </h1>
+      <p class="text-gray-400 text-base leading-relaxed mb-8 max-w-md">
+        Our platform offers a wide variety of digital currencies to cater to all your investment needs and trading strategies.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="brand-btn">Get started</a>
+        <a href="#" class="outline-btn">Learn more</a>
+      </div>
+    </div>
+
+    <!-- Right phone mockup cluster -->
+    <div class="relative flex items-center justify-center h-[480px] fade-up delay-2">
+      <!-- Main phone -->
+      <div class="phone-mock w-52 absolute z-20 shadow-2xl" style="transform: rotate(-8deg) translateX(-30px); top: 20px;">
+        <div class="p-3" style="background:#1a1a1a;">
+          <div class="flex justify-between items-center mb-3">
+            <span class="text-xs text-brand font-heading font-700">CRYPTO</span>
+            <span class="text-xs text-gray-500">Portfolio</span>
+          </div>
+          <div class="mb-3">
+            <p class="text-xs text-gray-500">Total Balance</p>
+            <p class="font-heading text-2xl font-700 text-white">$25,450.20</p>
+            <span class="text-brand text-xs">+4.2% today</span>
+          </div>
+          <!-- Mini chart SVG -->
+          <svg viewBox="0 0 180 60" class="w-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b5f23d" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#b5f23d" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,50 L20,42 L40,35 L60,38 L80,25 L100,18 L120,22 L140,12 L160,8 L180,5 L180,60 L0,60 Z" class="chart-fill"/>
+            <path d="M0,50 L20,42 L40,35 L60,38 L80,25 L100,18 L120,22 L140,12 L160,8 L180,5" class="chart-line"/>
+          </svg>
+          <div class="grid grid-cols-3 gap-2 mt-3">
+            <div class="bg-black rounded-lg p-2 text-center">
+              <p class="text-xs text-gray-500">BTC</p>
+              <p class="text-xs text-brand font-700">+5.2%</p>
+            </div>
+            <div class="bg-black rounded-lg p-2 text-center">
+              <p class="text-xs text-gray-500">ETH</p>
+              <p class="text-xs text-brand font-700">+3.1%</p>
+            </div>
+            <div class="bg-black rounded-lg p-2 text-center">
+              <p class="text-xs text-gray-500">SOL</p>
+              <p class="text-xs text-brand font-700">+7.8%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary phone -->
+      <div class="phone-mock w-44 absolute z-10 shadow-xl" style="transform: rotate(6deg) translateX(60px); top: 60px;">
+        <div class="p-3" style="background:#141414;">
+          <p class="text-xs text-gray-500 mb-1">Live Price</p>
+          <p class="font-heading text-xl font-700 text-white">BTC/USDT</p>
+          <p class="text-brand font-700 text-lg">$68,240.00</p>
+          <svg viewBox="0 0 140 50" class="w-full mt-2" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 L15,35 L30,38 L45,28 L60,20 L75,24 L90,15 L105,10 L120,7 L140,4" stroke="#b5f23d" fill="none" stroke-width="1.5"/>
+          </svg>
+          <div class="flex gap-2 mt-2">
+            <button class="brand-btn text-xs px-3 py-1 rounded-md">Buy</button>
+            <button class="outline-btn text-xs px-3 py-1 rounded-md">Sell</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating tag -->
+      <div class="absolute bottom-8 left-4 z-30 stat-card" style="min-width:130px; padding:14px 18px;">
+        <p class="text-xs text-gray-400">Join the future</p>
+        <p class="font-heading font-700 text-brand text-base">Trading</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REAL-TIME PRICE REPORTS ===== -->
+<section class="py-20 max-w-7xl mx-auto px-8">
+  <p class="text-center text-gray-500 text-sm uppercase tracking-widest mb-2 font-heading">Features</p>
+  <h2 class="font-heading text-4xl font-700 text-center mb-14">Real-Time Price Reports</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <!-- Card 1 -->
+    <div class="rounded-2xl p-8 border border-[#1e1e1e] hover:border-brand transition-colors duration-300" style="background:#111;">
+      <div class="icon-box mb-5">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#b5f23d" stroke-width="1.5"/><path d="M12 8v4l3 3" stroke="#b5f23d" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <h3 class="font-heading font-700 text-xl mb-3">Buy 100+ crypto assets</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">Our platform offers a wide variety of digital currencies to cater to all your investment needs and trading strategies.</p>
+    </div>
+    <!-- Card 2 -->
+    <div class="rounded-2xl p-8 border border-[#1e1e1e] hover:border-brand transition-colors duration-300" style="background:#111;">
+      <div class="icon-box mb-5">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#b5f23d" stroke-width="1.5"/><path d="M3 9h18" stroke="#b5f23d" stroke-width="1.5"/></svg>
+      </div>
+      <h3 class="font-heading font-700 text-xl mb-3">Investment Management</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">Our platform is designed to help you make informed decisions, track your portfolio, and optimize your returns.</p>
+    </div>
+    <!-- Card 3 -->
+    <div class="rounded-2xl p-8 border border-[#1e1e1e] hover:border-brand transition-colors duration-300" style="background:#111;">
+      <div class="icon-box mb-5">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M3 12l4-4 4 4 4-5 4 3" stroke="#b5f23d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="3" stroke="#b5f23d" stroke-width="1.5"/></svg>
+      </div>
+      <h3 class="font-heading font-700 text-xl mb-3">Cloud Storage Solutions</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">We facilitate seamless experience the both beginners, advancing the role of online finance &amp; unparalleled access.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS TICKER ===== -->
+<div class="border-y border-[#1a1a1a] py-6 overflow-hidden">
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="partner-logo mx-10">LightBox</span>
+      <span class="partner-logo mx-10">CloudWatch</span>
+      <span class="partner-logo mx-10">Spherule</span>
+      <span class="partner-logo mx-10">FeatherDev</span>
+      <span class="partner-logo mx-10">BoltShift</span>
+      <span class="partner-logo mx-10">GlobalBank</span>
+      <span class="partner-logo mx-10">LightBox</span>
+      <span class="partner-logo mx-10">CloudWatch</span>
+      <span class="partner-logo mx-10">Spherule</span>
+      <span class="partner-logo mx-10">FeatherDev</span>
+      <span class="partner-logo mx-10">BoltShift</span>
+      <span class="partner-logo mx-10">GlobalBank</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEAMLESS TRADING ===== -->
+<section class="py-24 max-w-7xl mx-auto px-8">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <!-- Left copy -->
+    <div>
+      <h2 class="font-heading text-4xl md:text-5xl font-700 leading-tight mb-6">
+        "Seamless Trading<br/><span class="text-brand">for Everyone"</span>
+      </h2>
+      <p class="text-gray-400 text-base leading-relaxed mb-8 max-w-md">
+        Our platform is designed to eliminate complexity, offering an intuitive and seamless experience for both beginners and traders.
+      </p>
+      <a href="#" class="outline-btn">Explore more</a>
+    </div>
+    <!-- Right stats cluster -->
+    <div class="flex flex-col gap-4 items-end">
+      <div class="stat-card w-full max-w-xs">
+        <p class="text-gray-500 text-xs uppercase tracking-wider mb-1">Users</p>
+        <p class="font-heading text-4xl font-800 text-brand">500M</p>
+      </div>
+      <div class="stat-card w-full max-w-xs">
+        <p class="text-gray-500 text-xs uppercase tracking-wider mb-1">Transactions</p>
+        <p class="font-heading text-4xl font-800 text-white">25,450,200</p>
+      </div>
+      <div class="stat-card w-full max-w-xs">
+        <p class="text-gray-500 text-xs uppercase tracking-wider mb-1">Countries</p>
+        <p class="font-heading text-4xl font-800 text-brand">100+</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-24 max-w-7xl mx-auto px-8">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <!-- Left copy -->
+    <div>
+      <h2 class="font-heading text-4xl md:text-5xl font-700 leading-tight mb-6">
+        Viewing Long Short-<br/>Term <span class="text-brand">Forecast</span>
+      </h2>
+      <p class="text-gray-400 text-base leading-relaxed mb-8 max-w-md">
+        Our platform is designed to eliminate complexity, offering an intuitive and seamless experience for both beginners and traders.
+      </p>
+      <a href="#" class="brand-btn">Explore now</a>
+    </div>
+    <!-- Right phone mockups -->
+    <div class="relative flex gap-4 items-end justify-center h-80">
+      <!-- Phone 1 – chart view -->
+      <div class="phone-mock w-44 h-72 flex flex-col" style="">
+        <div class="p-3 flex-1" style="background:#141414;">
+          <p class="text-xs text-gray-500 mb-1">Portfolio</p>
+          <p class="font-heading text-lg font-700 text-white">$3,839.80</p>
+          <svg viewBox="0 0 140 80" class="w-full mt-2" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b5f23d" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#b5f23d" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,70 L20,55 L40,58 L60,42 L80,30 L100,35 L120,20 L140,15 L140,80 L0,80 Z" fill="url(#g2)"/>
+            <path d="M0,70 L20,55 L40,58 L60,42 L80,30 L100,35 L120,20 L140,15" stroke="#b5f23d" fill="none" stroke-width="1.5"/>
+          </svg>
+          <div class="mt-2 space-y-1">
+            <div class="flex justify-between text-xs"><span class="text-gray-500">BTC</span><span class="text-brand">+5.2%</span></div>
+            <div class="prog-bar"><div class="prog-bar-fill" style="width:72%"></div></div>
+            <div class="flex justify-between text-xs mt-1"><span class="text-gray-500">ETH</span><span class="text-brand">+3.1%</span></div>
+            <div class="prog-bar"><div class="prog-bar-fill" style="width:55%"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Phone 2 – candle chart -->
+      <div class="phone-mock w-40 h-64 flex flex-col">
+        <div class="p-3 flex-1" style="background:#121212;">
+          <p class="text-xs text-gray-500 mb-1">BTC/USD</p>
+          <p class="font-heading text-base font-700 text-brand">$68,240</p>
+          <svg viewBox="0 0 130 70" class="w-full mt-2" xmlns="http://www.w3.org/2000/svg">
+            <!-- Candlesticks -->
+            <rect x="5" y="30" width="8" height="25" fill="#ef4444" rx="1"/>
+            <rect x="20" y="20" width="8" height="20" fill="#b5f23d" rx="1"/>
+            <rect x="35" y="28" width="8" height="18" fill="#ef4444" rx="1"/>
+            <rect x="50" y="15" width="8" height="22" fill="#b5f23d" rx="1"/>
+            <rect x="65" y="10" width="8" height="20" fill="#b5f23d" rx="1"/>
+            <rect x="80" y="18" width="8" height="25" fill="#ef4444" rx="1"/>
+            <rect x="95" y="8" width="8" height="18" fill="#b5f23d" rx="1"/>
+            <rect x="110" y="5" width="8" height="22" fill="#b5f23d" rx="1"/>
+          </svg>
+          <div class="flex gap-1 mt-2">
+            <span class="brand-btn text-xs px-2 py-1" style="font-size:10px;">Buy</span>
+            <span class="outline-btn text-xs px-2 py-1" style="font-size:10px;">Sell</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== PRICING ===== -->
+<section class="py-24 max-w-7xl mx-auto px-8">
+  <p class="text-center text-gray-500 text-sm uppercase tracking-widest mb-2 font-heading">Pricing</p>
+  <h2 class="font-heading text-4xl font-700 text-center mb-4">Affordable Pricing</h2>
+  <p class="text-center text-gray-500 text-sm max-w-md mx-auto mb-14">A full-stack crypto services platform that works with crypto-native businesses and institutional clients on lending and trading solutions tailored to your needs.</p>
+
+  <div class="grid md:grid-cols-3 gap-8">
+    <!-- Free -->
+    <div class="pricing-card">
+      <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Forever</p>
+      <div class="flex items-end gap-1 mb-1">
+        <span class="font-heading text-5xl font-800 text-white">FREE</span>
+      </div>
+      <p class="text-gray-500 text-xs mb-8">or $YR yearly</p>
+      <ul class="space-y-3 mb-10 text-sm text-gray-400">
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+      </ul>
+      <a href="#" class="outline-btn w-full text-center block">Get started</a>
+    </div>
+    <!-- $20 Featured -->
+    <div class="pricing-card featured">
+      <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Per user</p>
+      <div class="flex items-end gap-1 mb-1">
+        <span class="font-heading text-5xl font-800 text-brand">$20</span>
+        <span class="text-gray-400 text-sm mb-2">.00/mo</span>
+      </div>
+      <p class="text-gray-500 text-xs mb-8">or $199 yearly</p>
+      <ul class="space-y-3 mb-10 text-sm text-gray-400">
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+      </ul>
+      <a href="#" class="brand-btn w-full text-center block">Get started</a>
+    </div>
+    <!-- $50 -->
+    <div class="pricing-card">
+      <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Per user</p>
+      <div class="flex items-end gap-1 mb-1">
+        <span class="font-heading text-5xl font-800 text-white">$50</span>
+        <span class="text-gray-400 text-sm mb-2">.00/mo</span>
+      </div>
+      <p class="text-gray-500 text-xs mb-8">or $499 yearly</p>
+      <ul class="space-y-3 mb-10 text-sm text-gray-400">
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+        <li class="flex items-center gap-2"><span class="text-brand">✓</span> Feature text goes here</li>
+      </ul>
+      <a href="#" class="outline-btn w-full text-center block">Try for free</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LONG-TERM FORECAST ===== -->
+
+
+<!-- ===== PRIVACY & PROTECTION ===== -->
+<section class="py-24 max-w-7xl mx-auto px-8">
+  <div class="flex items-center justify-between mb-14">
+    <div>
+      <h2 class="font-heading text-4xl font-700">Powerful, Privacy and Protection</h2>
+      <p class="text-gray-400 text-sm mt-2 max-w-lg">Hear what our happy customers say about their trading experience and favorite styles. Real reviews from real crypto traders.</p>
+    </div>
+    <a href="#" class="outline-btn">Explore more</a>
+  </div>
+  <div class="grid md:grid-cols-3 gap-8">
+    <!-- Trust -->
+    <div class="rounded-2xl p-8 border border-[#1e1e1e] hover:border-brand transition-colors duration-300 text-center" style="background:#111;">
+      <div class="mx-auto icon-box mb-5" style="width:64px;height:64px;background:#1a1a1a;">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M12 3L4 7v5c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V7L12 3Z" stroke="#b5f23d" stroke-width="1.5"/></svg>
+      </div>
+      <h3 class="font-heading font-700 text-xl mb-3">Trust</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">Crypto 500 traders rely daily on the security of our systems to execute crypto trades of its type in digital ecosystems.</p>
+    </div>
+    <!-- Security -->
+    <div class="rounded-2xl p-8 border border-[#1e1e1e] hover:border-brand transition-colors duration-300 text-center" style="background:#111;">
+      <div class="mx-auto icon-box mb-5" style="width:64px;height:64px;background:#1a1a1a;">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#b5f23d" stroke-width="1.5"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="#b5f23d" stroke-width="1.5"/></svg>
+      </div>
+      <h3 class="font-heading font-700 text-xl mb-3">Security</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">Crypto 500 traders rely daily on the security of our systems to execute crypto trades of its type in digital ecosystems.</p>
+    </div>
+    <!-- Developers -->
+    <div class="rounded-2xl p-8 border border-[#1e1e1e] hover:border-brand transition-colors duration-300 text-center" style="background:#111;">
+      <div class="mx-auto icon-box mb-5" style="width:64px;height:64px;background:#1a1a1a;">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 6l-4 12" stroke="#b5f23d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3 class="font-heading font-700 text-xl mb-3">Developers</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">Crypto 500 traders rely daily on the security of our systems to execute crypto trades of its type in digital ecosystems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="py-24 max-w-7xl mx-auto px-8">
+  <div class="flex items-center justify-between mb-14">
+    <div>
+      <p class="text-gray-500 text-sm uppercase tracking-widest mb-2 font-heading">Reviews</p>
+      <h2 class="font-heading text-4xl font-700">What Our Customers Are Saying</h2>
+      <p class="text-gray-400 text-sm mt-2 max-w-lg">Hear what our happy customers say about their shopping experience and favorite styles. Real reviews from real fashion lovers.</p>
+    </div>
+    <div class="flex gap-2">
+      <button id="prevBtn" class="outline-btn px-4 py-3 rounded-full" style="padding:12px 16px;">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="nextBtn" class="brand-btn px-4 py-3 rounded-full" style="padding:12px 16px;">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-8" id="testimonialGrid">
+    <!-- Card 1 -->
+    <div class="test-card">
+      <div class="flex gap-1 mb-4">
+        <span class="text-brand text-lg">★★★★★</span>
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed mb-6">"A great purchase for anyone who needs about management of crypto, and easy to access. Really amazing product and super helpful features."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-700 font-heading" style="background:#1e2d0a; color:#b5f23d;">AJ</div>
+        <div>
+          <p class="font-heading font-700 text-sm">Amara Jones</p>
+          <p class="text-gray-500 text-xs">Veteran Investor</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="test-card">
+      <div class="flex gap-1 mb-4">
+        <span class="text-brand text-lg">★★★★★</span>
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed mb-6">"I absolutely love this! Love that it makes me feel like I'm investing smartly, and super happy helping this platform grow and enhance in responsibly."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-700 font-heading" style="background:#1e2d0a; color:#b5f23d;">TU</div>
+        <div>
+          <p class="font-heading font-700 text-sm">Tom Unique</p>
+          <p class="text-gray-500 text-xs">Day Trader</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="test-card">
+      <div class="flex gap-1 mb-4">
+        <span class="text-brand text-lg">★★★★★</span>
+      </div>
+      <p class="text-gray-300 text-sm leading-relaxed mb-6">"An excellent trading environment used by analyzing using this fundamental is easy and simple and extremely useful to crypto responsibly."</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-700 font-heading" style="background:#1e2d0a; color:#b5f23d;">ET</div>
+        <div>
+          <p class="font-heading font-700 text-sm">Ellen Trader</p>
+          <p class="text-gray-500 text-xs">Cryptographer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="py-16 max-w-7xl mx-auto px-8">
+  <div class="cta-section py-20 px-12 text-center relative overflow-hidden">
+    <!-- Background glow -->
+    <div class="absolute inset-0 opacity-10" style="background: radial-gradient(ellipse 60% 60% at 50% 50%, #b5f23d, transparent);"></div>
+    <div class="relative z-10">
+      <h2 class="font-heading text-4xl md:text-5xl font-700 mb-4">Let's Work Together</h2>
+      <p class="text-gray-400 text-base max-w-md mx-auto mb-8">Our platform is designed to eliminate complexity, offering an intuitive and seamless experience for both traders.</p>
+      <a href="#" class="brand-btn text-base px-8 py-4">Explore now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-[#1a1a1a] pt-16 pb-10 max-w-7xl mx-auto px-8">
+  <div class="grid md:grid-cols-5 gap-10 mb-12">
+    <!-- Brand col -->
+    <div class="md:col-span-2">
+      <a href="#" class="font-heading font-800 text-xl tracking-widest text-brand">CRYPTO</a>
+      <p class="text-gray-500 text-sm mt-3 max-w-xs leading-relaxed">The best platform for trading and investing in digital assets. Built for everyone.</p>
+      <!-- Email input -->
+      <div class="flex mt-5 gap-0">
+        <input type="email" placeholder="Enter your email" class="flex-1 bg-[#111] border border-[#1e1e1e] rounded-l-lg px-4 py-3 text-sm text-gray-300 outline-none focus:border-brand transition-colors"/>
+        <button class="brand-btn rounded-l-none rounded-r-lg px-4 py-3 text-sm">→</button>
+      </div>
+    </div>
+    <!-- Menu -->
+    <div>
+      <p class="font-heading font-700 text-sm mb-4 text-white uppercase tracking-wider">Menu</p>
+      <ul class="space-y-3 text-gray-500 text-sm">
+        <li><a href="#" class="hover:text-brand transition-colors">About us</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Careers</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Press</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Blog</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Pages -->
+    <div>
+      <p class="font-heading font-700 text-sm mb-4 text-white uppercase tracking-wider">Pages</p>
+      <ul class="space-y-3 text-gray-500 text-sm">
+        <li><a href="#" class="hover:text-brand transition-colors">Blog Canvas</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Blog Wide</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Blog Article</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Career</a></li>
+      </ul>
+    </div>
+    <!-- Reference -->
+    <div>
+      <p class="font-heading font-700 text-sm mb-4 text-white uppercase tracking-wider">Reference</p>
+      <ul class="space-y-3 text-gray-500 text-sm">
+        <li><a href="#" class="hover:text-brand transition-colors">Style Guide</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Licensing</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Changelog</a></li>
+        <li><a href="#" class="hover:text-brand transition-colors">Register</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-[#1a1a1a] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <!-- Social icons -->
+    <div class="flex gap-4">
+      <a href="#" class="w-9 h-9 rounded-full border border-[#1e1e1e] flex items-center justify-center hover:border-brand transition-colors">
+        <svg width="14" height="14" fill="#888" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="#" class="w-9 h-9 rounded-full border border-[#1e1e1e] flex items-center justify-center hover:border-brand transition-colors">
+        <svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="#" class="w-9 h-9 rounded-full border border-[#1e1e1e] flex items-center justify-center hover:border-brand transition-colors">
+        <svg width="14" height="14" fill="#888" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+      </a>
+      <a href="#" class="w-9 h-9 rounded-full border border-[#1e1e1e] flex items-center justify-center hover:border-brand transition-colors">
+        <svg width="14" height="14" fill="#888" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2" fill="#888"/></svg>
+      </a>
+    </div>
+    <p class="text-gray-600 text-xs">Built By Salman Pool · Powered By Figma</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section > div, section > .grid').forEach(el => {
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+  });
+
+  // Testimonial slider
+  const testimonials = [
+    { name: 'Amara Jones', role: 'Veteran Investor', initials: 'AJ', text: '"A great purchase for anyone who needs about management of crypto, and easy to access. Really amazing product and super helpful features."' },
+    { name: 'Tom Unique', role: 'Day Trader', initials: 'TU', text: '"I absolutely love this! Love that it makes me feel like I\'m investing smartly, and super happy helping this platform grow and enhance in responsibly."' },
+    { name: 'Ellen Trader', role: 'Cryptographer', initials: 'ET', text: '"An excellent trading environment used by analyzing using this fundamental is easy and simple and extremely useful to crypto responsibly."' },
+    { name: 'David Kim', role: 'Portfolio Manager', initials: 'DK', text: '"This platform changed the way I manage crypto. The analytics and real-time updates are unmatched in this space. Highly recommended."' },
+    { name: 'Sara Chen', role: 'Blockchain Dev', initials: 'SC', text: '"Extremely intuitive UI and fast execution. I recommend it to all my developer friends who want to start trading without the complexity."' },
+    { name: 'Mike Wells', role: 'Retail Investor', initials: 'MW', text: '"Finally a platform that caters to beginners and pros alike. The pricing tiers are fair and the features are genuinely useful."' },
+  ];
+
+  let currentIdx = 0;
+  const grid = document.getElementById('testimonialGrid');
+
+  function renderTestimonials(start) {
+    const items = testimonials.slice(start, start + 3);
+    grid.innerHTML = items.map(t => `
+      <div class="test-card" style="opacity:0;transform:translateY(16px);transition:all 0.5s ease;">
+        <div class="flex gap-1 mb-4"><span class="text-brand text-lg">★★★★★</span></div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">${t.text}</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-700 font-heading" style="background:#1e2d0a;color:#b5f23d;">${t.initials}</div>
+          <div>
+            <p class="font-heading font-700 text-sm">${t.name}</p>
+            <p class="text-gray-500 text-xs">${t.role}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    setTimeout(() => {
+      grid.querySelectorAll('.test-card').forEach(c => {
+        c.style.opacity = '1';
+        c.style.transform = 'translateY(0)';
+      });
+    }, 50);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    currentIdx = (currentIdx + 3) % testimonials.length;
+    renderTestimonials(currentIdx);
+  });
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    currentIdx = (currentIdx - 3 + testimonials.length) % testimonials.length;
+    renderTestimonials(currentIdx);
+  });
+
+  // Trigger initial reveal for visible sections
+  setTimeout(() => {
+    document.querySelectorAll('section > div, section > .grid').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      }
+    });
+  }, 100);
+</script>
+</body>
+</html>
